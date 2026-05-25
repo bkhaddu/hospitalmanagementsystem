@@ -1,0 +1,14 @@
+@model IEnumerable<WiproHospital.Models.ApplicationUser>
+<h3>Patients CRUD</h3>
+<table class="table table-striped"><tr><th>Name</th><th>Email</th><th>Conditions</th><th>Action</th></tr>
+@foreach (var p in Model){
+<tr><td colspan="4">
+<form asp-action="UpdatePatient" method="post" class="row g-2">
+<input type="hidden" name="id" value="@p.Id" />
+<div class="col-md-3"><input class="form-control" name="fullName" value="@p.FullName" /></div>
+<div class="col-md-5"><input class="form-control" name="existingConditions" value="@p.ExistingConditions" /></div>
+<div class="col-md-2"><button class="btn btn-sm btn-wipro">Update</button></div>
+<div class="col-md-2"><button formaction="/Admin/DeletePatient" class="btn btn-sm btn-danger">Delete</button></div>
+</form>
+</td></tr>}
+</table>

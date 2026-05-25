@@ -1,0 +1,44 @@
+@using Microsoft.AspNetCore.Identity
+@using WiproHospital.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WIPRO Hospital</title>
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/site.css?v=2" />
+</head>
+<body>
+<header class="topbar">
+    <div class="container d-flex justify-content-between align-items-center py-3">
+        <a class="brand" asp-controller="Dashboard" asp-action="Landing">WIPRO HOSPITAL</a>
+        <nav class="d-flex gap-3 align-items-center">
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <a asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
+                    <button class="btn btn-sm btn-light">Logout</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="PatientLogin">Patient Login</a>
+                <a asp-controller="Account" asp-action="DoctorLogin">Doctor Login</a>
+                <a asp-controller="Account" asp-action="AdminLogin">Admin</a>
+                <a class="btn btn-sm btn-success" asp-controller="Account" asp-action="Register">Register</a>
+            }
+        </nav>
+    </div>
+</header>
+<div class="container py-4">
+    @RenderBody()
+</div>
+<script src="/lib/jquery/dist/jquery.min.js"></script>
+<script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

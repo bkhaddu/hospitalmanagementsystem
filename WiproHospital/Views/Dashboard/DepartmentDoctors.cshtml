@@ -1,0 +1,26 @@
+@model List<WiproHospital.Models.Doctor>
+@{ var department = ViewBag.DepartmentName as string ?? "Department"; ViewData["Title"] = department + " Doctors"; }
+<div class="card card-clean p-4">
+    <h2>@department Doctors</h2>
+    <p class="text-muted">Available doctors in @department department.</p>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">No active doctors found for this department.</div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var d in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm p-3 h-100">
+                        <h5 class="mb-1">@d.User?.FullName</h5>
+                        <div class="text-muted">@d.Specialty</div>
+                        <div class="mt-2">Consultation Fee: <strong>Rs. @d.ConsultationFee</strong></div>
+                        <a class="btn btn-sm btn-wipro mt-3" asp-controller="Account" asp-action="PatientLogin">Book Appointment</a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

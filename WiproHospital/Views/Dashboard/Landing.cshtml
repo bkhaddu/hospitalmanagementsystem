@@ -1,0 +1,20 @@
+@{ ViewData["Title"] = "WIPRO Hospital"; var deps = ViewBag.Departments as IEnumerable<WiproHospital.Models.Department>; }
+<div class="hero card-clean">
+    <h1>WIPRO Hospital Care Platform</h1>
+    <p>Book appointments, connect with specialists, manage health records, and get digital prescriptions.</p>
+    <div class="d-flex gap-2 mt-3">
+        <a class="btn btn-light" asp-controller="Account" asp-action="PatientLogin">Patient Login</a>
+        <a class="btn btn-outline-light" asp-controller="Account" asp-action="DoctorLogin">Doctor Login</a>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-lg-9">
+        <div class="card card-clean p-3">
+            <div class="section-title">Departments</div>
+            @foreach (var d in deps ?? Enumerable.Empty<WiproHospital.Models.Department>())
+            {
+                <a class="badge-soft d-block mb-2 text-decoration-none" asp-controller="Dashboard" asp-action="DepartmentDoctors" asp-route-name="@d.Name">@d.Name</a>
+            }
+        </div>
+    </div>
+</div>

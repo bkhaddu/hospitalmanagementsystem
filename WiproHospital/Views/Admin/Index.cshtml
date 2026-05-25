@@ -1,0 +1,20 @@
+@model List<WiproHospital.Models.Appointment>
+@{ ViewData["Title"] = "Admin Dashboard"; }
+<div class="row g-3 mb-3">
+<div class="col"><div class="card card-clean p-3"><div>Patients</div><h3>@ViewBag.TotalPatients</h3></div></div>
+<div class="col"><div class="card card-clean p-3"><div>Doctors</div><h3>@ViewBag.TotalDoctors</h3></div></div>
+<div class="col"><div class="card card-clean p-3"><div>Appointments</div><h3>@ViewBag.TotalAppointments</h3></div></div>
+<div class="col"><div class="card card-clean p-3"><div>Revenue</div><h3>Rs. @ViewBag.TotalRevenue</h3></div></div>
+</div>
+<a class="btn btn-wipro mb-3" asp-action="Departments">Manage Departments</a>
+<a class="btn btn-outline-success mb-3" asp-action="Medicines">Medicines</a> <a class="btn btn-outline-success mb-3" asp-action="Doctors">Doctors CRUD</a> <a class="btn btn-outline-success mb-3" asp-action="Patients">Patients CRUD</a>
+<table class="table table-striped">
+<tr><th>Patient</th><th>Doctor</th><th>Time</th><th>Price</th><th>Edit</th></tr>
+@foreach (var a in Model){
+<tr><td>@a.Patient?.FullName</td><td>@a.Doctor?.User?.FullName</td><td>@a.AppointmentTime</td><td>Rs. @a.Price</td>
+<td>
+<form asp-action="UpdateAppointmentPrice" method="post" class="d-flex gap-1 mb-1"><input type="hidden" name="id" value="@a.Id" /><input name="price" class="form-control" /><button class="btn btn-sm btn-wipro">Price</button></form>
+<form asp-action="UpdateAppointmentTime" method="post" class="d-flex gap-1"><input type="hidden" name="id" value="@a.Id" /><input type="datetime-local" name="appointmentTime" class="form-control" /><button class="btn btn-sm btn-outline-success">Time</button></form>
+</td></tr>}
+</table>
+

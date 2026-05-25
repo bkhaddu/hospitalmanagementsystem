@@ -1,0 +1,53 @@
+@model (WiproHospital.Models.ApplicationUser user, List<WiproHospital.Models.Appointment> appointments)
+@{ var doctors = ViewBag.Doctors as List<WiproHospital.Models.Doctor>; var prescriptions = ViewBag.Prescriptions as List<WiproHospital.Models.Prescription>; }
+<h3>Patient Dashboard - @Model.user.FullName</h3>
+@if (TempData["PatientError"] is string patientError && !string.IsNullOrWhiteSpace(patientError))
+{
+    <div class="alert alert-danger">@patientError</div>
+}
+@if (TempData["PatientSuccess"] is string patientSuccess && !string.IsNullOrWhiteSpace(patientSuccess))
+{
+    <div class="alert alert-success">@patientSuccess</div>
+}
+<div class="card card-clean p-3 mb-3">
+    <div class="d-flex align-items-center gap-3">
+        <img src="@(string.IsNullOrWhiteSpace(Model.user.ProfileImagePath) ? "/favicon.ico" : $"{Model.user.ProfileImagePath}?v={DateTimeOffset.UtcNow.ToUnixTimeSeconds()}")" style="width:72px;height:72px;border-radius:50%;object-fit:cover;" />
+        <form asp-action="UploadImage" method="post" enctype="multipart/form-data" class="d-flex gap-2">
+            <input type="file" name="image" class="form-control" accept="image/*" />
+            <button class="btn btn-wipro">Upload Photo</button>
+        </form>
+    </div>
+</div>
+<div class="card card-clean p-3 mb-3">
+<form asp-action="UpdateConditions" method="post">
+<label>Existing Conditions</label>
+<textarea name="existingConditions" class="form-control">@Model.user.ExistingConditions</textarea>
+<button class="btn btn-wipro mt-2">Update Conditions</button>
+</form>
+</div>
+<div class="card card-clean p-3 mb-3">
+<h5>Book Appointment</h5>
+<form asp-action="Book" method="post" class="row g-2">
+<div class="col-md-4"><select name="doctorId" class="form-select">@foreach(var d in doctors ?? new()){<option value="@d.Id">@d.User?.FullName - @d.Specialty - Rs. @d.ConsultationFee</option>}</select></div>
+<div class="col-md-3"><input type="datetime-local" name="appointmentTime" class="form-control" /></div>
+<div class="col-md-3"><input name="notes" class="form-control" placeholder="Symptoms" /></div>
+<div class="col-md-2"><button class="btn btn-wipro w-100">Book</button></div>
+</form>
+</div>
+<table class="table table-striped"><tr><th>Doctor</th><th>Time</th><th>Status</th><th>Fee</th><th>Action</th></tr>
+@foreach(var a in Model.appointments){<tr><td>@a.Doctor?.User?.FullName</td><td>@a.AppointmentTime</td><td>@a.Status</td><td>Rs. @a.Price</td><td><a class="btn btn-sm btn-outline-success" asp-action="Payment" asp-route-id="@a.Id">Pay</a></td></tr>}
+</table>
+
+<h5 class="mt-4">Your Prescriptions</h5>
+<table class="table table-bordered"><tr><th>Date</th><th>Doctor</th><th>Medicine</th><th>Diagnosis</th><th>Download</th></tr>
+@foreach (var p in prescriptions ?? new())
+{
+    <tr>
+        <td>@p.CreatedOn.ToLocalTime()</td>
+        <td>@p.DoctorUser?.FullName</td>
+        <td>@p.Medicine?.Name</td>
+        <td>@p.Diagnosis</td>
+        <td><a class="btn btn-sm btn-wipro" asp-action="DownloadPrescription" asp-route-id="@p.Id">Download PDF</a></td>
+    </tr>
+}
+</table>

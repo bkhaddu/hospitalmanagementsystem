@@ -1,0 +1,4 @@
+@model List<WiproHospital.Models.Department>
+<h3>Departments</h3>
+<form asp-action="AddDepartment" method="post" class="row g-2 mb-3"><div class="col"><input class="form-control" name="Name" placeholder="Department" /></div><div class="col"><input class="form-control" name="Description" placeholder="Description" /></div><div class="col-auto"><button class="btn btn-wipro">Add</button></div></form>
+<table class="table"><tr><th>Name</th><th>Description</th></tr>@foreach (var d in Model){<tr><td>@d.Name</td><td>@d.Description</td></tr>}</table>

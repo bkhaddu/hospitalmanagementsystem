@@ -1,0 +1,17 @@
+@model List<WiproHospital.Models.Doctor>
+<h3>Doctors CRUD</h3>
+@if (TempData["DoctorError"] is string doctorError && !string.IsNullOrWhiteSpace(doctorError))
+{
+    <div class="alert alert-danger">@doctorError</div>
+}
+<form asp-action="AddDoctor" method="post" class="row g-2 mb-3">
+<div class="col"><input class="form-control" name="fullName" placeholder="Name" /></div>
+<div class="col"><input class="form-control" name="email" placeholder="Email" /></div>
+<div class="col"><input class="form-control" name="specialty" placeholder="Specialty" /></div>
+<div class="col"><input class="form-control" name="consultationFee" placeholder="Fee" /></div>
+<div class="col"><input class="form-control" type="password" name="password" placeholder="Password" /></div>
+<div class="col-auto"><button class="btn btn-wipro">Add Doctor</button></div>
+</form>
+<table class="table table-striped"><tr><th>Name</th><th>Email</th><th>Specialty</th><th>Fee</th><th></th></tr>
+@foreach (var d in Model){<tr><td>@d.User?.FullName</td><td>@d.User?.Email</td><td>@d.Specialty</td><td>@d.ConsultationFee</td><td><form asp-action="DeleteDoctor" method="post"><input type="hidden" name="id" value="@d.Id" /><button class="btn btn-sm btn-danger">Delete</button></form></td></tr>}
+</table>
